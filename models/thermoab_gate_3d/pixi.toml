@@ -1,0 +1,33 @@
+[workspace]
+name = "thermoab-gate-3d"
+version = "0.1.0"
+description = "ThermoAb-Gate-3D: 1D/3D Fv biophysics (signed axial dipole, ESP3D, ASP/SAP3D) + nested-CV physics-gated AbLang2-paired fusion"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
+
+[dependencies]
+python = "3.11.*"
+numpy = ">=1.26,<3.0"
+pandas = ">=2.0"
+scipy = ">=1.10"
+scikit-learn = ">=1.4"
+typer = ">=0.9"
+
+[pypi-dependencies]
+thermoab = ">=0.1.0"
+torch = { version = ">=2.2,<3.0" }
+ablang2 = "*"
+abdev-core = { path = "../../libs/abdev_core", editable = true }
+thermoab-gate-3d = { path = ".", editable = true }
+
+[environments]
+default = []
+dev = ["dev"]
+
+[feature.dev.dependencies]
+pytest = ">=7.0"
+ruff = ">=0.1"
+
+[feature.dev.tasks]
+lint = "ruff check src && ruff format --check src"
+test = "pytest tests -v"

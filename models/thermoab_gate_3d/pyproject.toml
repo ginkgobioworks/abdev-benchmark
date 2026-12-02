@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermoab-gate-3d"
+version = "0.1.0"
+description = "ThermoAb-Gate-3D: Fv 1D/3D biophysics + nested-CV physics-gated AbLang2-paired developability model"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "abdev-core",
+    "thermoab>=0.1.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.4",
+    "typer>=0.9",
+    "torch>=2.2,<3.0",
+    "ablang2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
