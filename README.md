@@ -85,6 +85,7 @@ metrics of the corresponding test folds.
 
 | Model               | AC-SINS_pH7.4 | HIC   | PR_CHO | Titer | Tm2    |
 |---------------------|---------------|-------|--------|-------|--------|
+| thermoab_gate_3d    | 0.633         | 0.665 | 0.490  | 0.303 | 0.118  |
 | esm2_tap_ridge      | 0.480         | 0.420 | 0.413  | 0.221 | 0.265  |
 | ablang2_elastic_net | 0.509         | 0.461 | 0.362  | 0.356 | 0.101  |
 | moe_baseline        | 0.424         | 0.656 | 0.353  | 0.184 | 0.107  |
@@ -165,6 +166,7 @@ abdev-benchmark/
 
 | Model | Description | Trains Model | Data Source |
 |----------|-------------|--------------|-------------|
+| **thermoab_gate_3d** | Physics-gated 1D/3D Fv biophysics (axial dipole, ESP3D, ASP/SAP3D) + AbLang2-paired | Yes | Sequences (`thermoab`, AbLang2) + AntiBodyBuilder3 structures |
 | **moe_baseline** | Ridge/MLP on MOE molecular descriptors | Yes | MOE features |
 | **ablang2_elastic_net** | ElasticNet on AbLang2 paired embeddings | Yes | Sequences (AbLang2 model) |
 | **esm2_tap_ridge** | Ridge on ESM2-PCA + TAP + subtypes | Yes | Sequences (ESM2 model) + TAP features |
